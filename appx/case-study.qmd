@@ -5,6 +5,7 @@ title: "Social Media Productivity and Stress Levels (Milestone 3 Case Study)- Ct
 ```{r}
 #Loading data
 library(tidyselect)
+library(tidyverse)
 
 social_media <- read_csv("/Users/kaliathao/Desktop/GitHub/ds112-project-group-3/appx/social_media_sleep_stress_productivity_11000.csv") 
 ```
