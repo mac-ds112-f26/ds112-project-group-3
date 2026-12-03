@@ -7,6 +7,10 @@ Your exploratory data analysis of the team datasets go here.
 library(tidyverse)
 
 social_media <- read_csv("../appx/social_media_sleep_stress_productivity_11000.csv")
+
+df <- read_csv("Teen_Mental_Health_Dataset.csv")
+
+glimpse(df)
 ```
 
 ```{r}
@@ -41,4 +45,28 @@ ggplot(social_media, aes(x = stress_level, y = sleep_hours)) +
 ```
 -  The different sleep duration related to similar stress level. Thus, there no specific relationship between the stress level and sleep duration.
 
+```{r}
+## 3: Do high-pressure groups spend a longer amount of time on social media every day compared to low-pressure groups?
+ggplot(social_media, aes(x = stress_level, y = social_media_hours)) +
+  geom_boxplot(fill = "orange") +
+  labs(
+    title = "Social Media Usage by Stress Level",
+    x = "Stress Level",
+    y = "Social Media Usage (Hours)"
+  ) +
+  theme_minimal()
+```
 
+```{r}
+## 4: Does the longer the teenagers spend using social media, the higher their anxiety levels will be?
+
+ggplot(df, aes(x = daily_social_media_hours, y = anxiety_level)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Social Media Usage and Anxiety Among Teens",
+    x = "Daily Social Media Usage (Hours)",
+    y = "Anxiety Level"
+  ) +
+  theme_minimal()
+```
