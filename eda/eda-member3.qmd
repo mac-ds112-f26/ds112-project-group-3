@@ -88,6 +88,7 @@ ggplot(Teen_Mental_Health_Dataset, aes(x = sleep_hours, y = daily_social_media_h
 
 ggplot(Teen_Mental_Health_Dataset, aes(x = daily_social_media_hours, y = stress_level, color = gender)) +
   geom_point() +
+  labs(title = "Stress and Daily Social Media Relationship across Age and Gender")
   facet_wrap(~age)
 
 ```
