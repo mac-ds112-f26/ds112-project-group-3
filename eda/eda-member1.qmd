@@ -15,6 +15,7 @@ glimpse(df)
 ```{r}
 ggplot(df, aes(x = daily_social_media_hours)) +
   geom_histogram(bins = 20, fill = "pink", color = "hotpink") +
+  labs(title = "Distribution of Daily Social Media Usage for Teens") + 
   theme_minimal()
 ```
 

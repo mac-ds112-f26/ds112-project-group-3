@@ -20,7 +20,7 @@ names(social_media)
 ggplot(social_media, aes(x = social_media_hours)) +
   geom_histogram(binwidth = 1) +
   labs(
-    title = "Distribution of Daily Social Media Usage",
+    title = "Distribution of Daily Social Media Usage Across All Ages",
     x = "Social Media Usage (Hours)",
     y = "Count"
   ) +
