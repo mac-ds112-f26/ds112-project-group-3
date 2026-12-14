@@ -22,5 +22,5 @@ The software needed is Version 2026.08.2+200
 
 This is what you should get. 
 
-![Project Website](figures/SS.png)
+![Project Website](figures/Website_Screenshot.png)
 
