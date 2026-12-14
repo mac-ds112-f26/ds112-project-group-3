@@ -78,6 +78,8 @@ ggplot(df, aes(x = daily_social_media_hours, y = anxiety_level)) +
 ```{r}
 # Looking at relationship between socail media hours and stress levels
 
+Teen_Mental_Health_Dataset <- read_csv("eda/Teen_Mental_Health_Dataset.csv")
+
 Teen_Mental_Health_Dataset |>
 mutate(age_group = case_when(
   age <= 15 ~ "Ages 13-15",
