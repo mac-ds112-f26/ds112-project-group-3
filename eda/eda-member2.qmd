@@ -21,14 +21,21 @@ names(social_media)
 
 ```{r}
 ## 1: What is the distribution of Social Media Usage.
-ggplot(social_media, aes(x = social_media_hours)) +
-  geom_histogram(binwidth = 1) +
+social_media |>
+  mutate(hour_group = case_when(
+    social_media_hours < 2 ~ "0 to <2",
+    social_media_hours < 4 ~ "2 to <4",
+    social_media_hours < 6 ~ "4 to <6",
+    TRUE                   ~ "6 to 8"
+  )) |>
+  ggplot(aes(x = hour_group)) +
+  geom_bar(fill = "orange", width = 0.8) +
   labs(
-    title = "Distribution of Daily Social Media Usage",
-    x = "Social Media Usage (Hours)",
-    y = "Count"
+    title = "Daily Social Media Use",
+    x = "Daily social media use (hours)",
+    y = "Number of people"
   ) +
-  theme_minimal()
+  theme_classic(base_size = 13)
 ```
 —   The whole distribution of daily social media usage is maily concentrated from 0-7 hours. Only few of the individuals report more than 7 hours.
 
@@ -47,14 +54,16 @@ ggplot(social_media, aes(x = stress_level, y = sleep_hours)) +
 
 ```{r}
 ## 3: Do high-pressure groups spend a longer amount of time on social media every day compared to low-pressure groups?
-ggplot(social_media, aes(x = stress_level, y = social_media_hours)) +
+social_media |>
+  mutate(stress_level = factor(stress_level, levels = c("Low", "Medium", "High"))) |>
+ggplot(aes(x = stress_level, y = social_media_hours)) +
   geom_boxplot(fill = "orange") +
   labs(
-    title = "Social Media Usage by Stress Level",
-    x = "Stress Level",
-    y = "Social Media Usage (Hours)"
+    title = "Daily Social Media Use by Stress Level",
+    x = "Stress level",
+    y = "Daily social media use (hours)"
   ) +
-  theme_minimal()
+  theme_classic(base_size =13)
 ```
 
 ```{r}

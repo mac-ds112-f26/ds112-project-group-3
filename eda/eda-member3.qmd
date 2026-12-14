@@ -86,9 +86,21 @@ ggplot(Teen_Mental_Health_Dataset, aes(x = sleep_hours, y = daily_social_media_h
 ```{r}
  # Looking at relationship between socail media hours and stress levels
 
-ggplot(Teen_Mental_Health_Dataset, aes(x = daily_social_media_hours, y = stress_level, color = gender)) +
-  geom_point() +
-  facet_wrap(~age)
+Teen_Mental_Health_Dataset |>
+mutate(age_group = case_when(
+  age <= 15 ~ "Ages 13-15",
+  TRUE      ~ "Ages 16-19"
+)) |>
+  ggplot(aes(x = daily_social_media_hours, y = stress_level, color = gender)) +
+  geom_point(alpha = 0.4) +
+  facet_wrap(~age_group) +
+  labs(
+    title = "Social Media Use and Stress by Age Group and Gender",
+    x = "Daily social Media Use (hours)",
+    y = "Stress score (1-10)",
+    color = "Gender"
+  ) +
+  theme_classic(base_size = 10)
 
 ```
 > It seems like stress levels vary. There doesn't seem to be a relationship between stress and social mdeia hours. There seems to be a range of results at each social media hour tic mark. I wonder if this is because of what people are consuming? I also wonder if people reported lower or higher levels of stress (it is a subjective measure)?

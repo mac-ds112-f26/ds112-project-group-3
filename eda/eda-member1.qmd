@@ -14,8 +14,10 @@ glimpse(df)
 
 ```{r}
 ggplot(df, aes(x = daily_social_media_hours)) +
-  geom_histogram(bins = 20, fill = "pink", color = "hotpink") +
-  theme_minimal()
+  geom_histogram(aes(y = after_stat(count / sum (count) * 100)),
+                 bins = 20, fill = "pink", color = "hotpink") +
+  labs(x = "Daily social media use (hours)",y = "Percentage of teens (%)") +
+  theme_classic(base_size = 13)
 ```
 
 **dataset overview:** the data that contains 1200 rows and 13 variables tracking how teens use social media and they were asleep and mental health metrics.
