@@ -1,10 +1,96 @@
 ---
 title: "Report"
+excute:
+  echo: false
 ---
 
 Your report goes here.
 
 ```{r}
-# a test code chunk
+library(tidyverse)
+
+social_media <- read_csv("appx/social_media_sleep_stress_productivity_11000.csv")
+
+df <- read_csv("eda/Teen_Mental_Health_Dataset.csv")
+
+glimpse(df)
 ```
 
+```{r}
+## 1: What is the distribution of Social Media Usage.
+social_media |>
+  mutate(hour_group = case_when(
+    social_media_hours < 2 ~ "0 to <2",
+    social_media_hours < 4 ~ "2 to <4",
+    social_media_hours < 6 ~ "4 to <6",
+    TRUE                   ~ "6 to 8"
+  )) |>
+  ggplot(aes(x = hour_group)) +
+  geom_bar(fill = "orange", width = 0.8) +
+  labs(
+    title = "Daily Social Media Use",
+    x = "Daily social media use (hours)",
+    y = "Number of people"
+  ) +
+  theme_classic(base_size = 13)
+```
+
+
+```{r}
+ggplot(df, aes(x = daily_social_media_hours)) +
+  geom_histogram(aes(y = after_stat(count / sum (count) * 100)),
+                 bins = 20, fill = "pink", color = "hotpink") +
+  labs(x = "Daily social media use (hours)",y = "Percentage of teens (%)") +
+  theme_classic(base_size = 13)
+```
+
+
+```{r}
+## 3: Do high-pressure groups spend a longer amount of time on social media every day compared to low-pressure groups?
+social_media |>
+  mutate(stress_level = factor(stress_level, levels = c("Low", "Medium", "High"))) |>
+ggplot(aes(x = stress_level, y = social_media_hours)) +
+  geom_boxplot(fill = "orange") +
+  labs(
+    title = "Daily Social Media Use by Stress Level",
+    x = "Stress level",
+    y = "Daily social media use (hours)"
+  ) +
+  theme_classic(base_size =13)
+```
+
+
+```{r}
+## 4: Does the longer the teenagers spend using social media, the higher their anxiety levels will be?
+
+ggplot(df, aes(x = daily_social_media_hours, y = anxiety_level)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Social Media Usage and Anxiety Among Teens",
+    x = "Daily Social Media Usage (Hours)",
+    y = "Anxiety Level"
+  ) +
+  theme_minimal()
+```
+
+
+```{r}
+# Looking at relationship between socail media hours and stress levels
+
+Teen_Mental_Health_Dataset |>
+mutate(age_group = case_when(
+  age <= 15 ~ "Ages 13-15",
+  TRUE      ~ "Ages 16-19"
+)) |>
+  ggplot(aes(x = daily_social_media_hours, y = stress_level, color = gender)) +
+  geom_point(alpha = 0.4) +
+  facet_wrap(~age_group) +
+  labs(
+    title = "Social Media Use and Stress by Age Group and Gender",
+    x = "Daily social Media Use (hours)",
+    y = "Stress score (1-10)",
+    color = "Gender"
+  ) +
+  theme_classic(base_size = 10)
+```
