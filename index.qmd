@@ -4,7 +4,9 @@ excute:
   echo: false
 ---
 
-Your report goes here.
+## Motivation
+## Research Question
+## Background
 
 ```{r}
 library(tidyverse)
@@ -15,9 +17,23 @@ df <- read_csv("eda/Teen_Mental_Health_Dataset.csv")
 
 glimpse(df)
 ```
+## Data
 
+### Where the data came from?
+We used two datasets from Kaggle: *Social Media Usage vs Sleep, Stress & Productivity* and *Teens, Screens & Depression*. Both contain synthetic records. The available descriptions do not specify exactly when or how the records were generated.
+
+### What the datasets measure?
+The first dataset contains 11,000 records for ages 16–49 and has 10 variables. We focused on daily social media use in hours and stress level, recorded as low, medium, or high. The second dataset contains 1,200 teen records for ages 13–19 and has 13 variables. It measures daily social media use in hours and gives stress and anxiety scores on a scale from 1 to 10. Also, it includes age and gender.
+
+### How we prepared the data
+
+We analyzed the datasets separately because they measure stress differently. In the first dataset, we grouped daily social media use into four time ranges. In the teen dataset, we calculated the percentage of records in each time interval and divided teens into two age groups, 13–15 and 16–19, to compare stress patterns.
+
+## Data Insights
+
+### How much time did people spend on social media each day?
+Among the 11,000 records for ages 16–49, the smallest group spent less than two hours a day on social media (2,165 records). The other three groups were nearly equal in size, with about 2,900 to 3,000 records each.
 ```{r}
-## 1: What is the distribution of Social Media Usage.
 social_media |>
   mutate(hour_group = case_when(
     social_media_hours < 2 ~ "0 to <2",
@@ -35,7 +51,9 @@ social_media |>
   theme_classic(base_size = 13)
 ```
 
+### How much time did teens spend on social media each day?
 
+In the 1,200 records for teens aged 13–19, daily social media use ranged from about 1 to 8 hours. The tallest bar, near 4 hours, accounted for about 7% of the records. Overall, use was spread across the range, with no single time interval standing out strongly.
 ```{r}
 ggplot(df, aes(x = daily_social_media_hours)) +
   geom_histogram(aes(y = after_stat(count / sum (count) * 100)),
@@ -44,9 +62,9 @@ ggplot(df, aes(x = daily_social_media_hours)) +
   theme_classic(base_size = 13)
 ```
 
-
+### Did the high-stress group spend more time on social media?
+In the dataset covering ages 16–49, the low- and high-stress groups had the same median daily use of 4.22 hours. The medium-stress group was close at 4.32 hours. The boxes also overlap substantially, so there is no clear pattern of longer daily use at higher stress levels in this dataset.
 ```{r}
-## 3: Do high-pressure groups spend a longer amount of time on social media every day compared to low-pressure groups?
 social_media |>
   mutate(stress_level = factor(stress_level, levels = c("Low", "Medium", "High"))) |>
 ggplot(aes(x = stress_level, y = social_media_hours)) +
@@ -59,10 +77,10 @@ ggplot(aes(x = stress_level, y = social_media_hours)) +
   theme_classic(base_size =13)
 ```
 
+### Did teens who spent more time on social media have higher anxiety scores?
 
+The blue trend line rises only slightly, showing a very weak relationship between daily social media use and anxiety in this dataset. Among teens with exactly four hours of daily use, anxiety scores ranged from 1 to 10. Even at the same amount of daily use, teens’ scores covered the full anxiety scale.
 ```{r}
-## 4: Does the longer the teenagers spend using social media, the higher their anxiety levels will be?
-
 ggplot(df, aes(x = daily_social_media_hours, y = anxiety_level)) +
   geom_point(alpha = 0.3) +
   geom_smooth(method = "lm", se = FALSE) +
@@ -74,10 +92,10 @@ ggplot(df, aes(x = daily_social_media_hours, y = anxiety_level)) +
   theme_minimal()
 ```
 
+### Did the relationship between social media use and stress differ by age group?
 
+At around four hours of daily social media use, both younger teens (ages 13–15) and older teens (ages 16–19) had a wide range of stress scores. The points for male and female teens also overlapped in both panels. Neither age group showed a clear pattern of higher stress with longer daily use.
 ```{r}
-# Looking at relationship between socail media hours and stress levels
-
 Teen_Mental_Health_Dataset <- read_csv("eda/Teen_Mental_Health_Dataset.csv")
 
 Teen_Mental_Health_Dataset |>
@@ -96,5 +114,10 @@ mutate(age_group = case_when(
   ) +
   theme_classic(base_size = 10)
 ```
+## Conclusion
 
+## Limitation and Future Work
+
+## Presentation Video
+## Presentation Slide
 https://docs.google.com/presentation/d/1NR7UnMxK5-gred2w91Za3dntBwm1M83tlVhYJOEmQKo/edit?slide=id.h3d5c4d63e6d9b46_10_75#slide=id.h3d5c4d63e6d9b46_10_75
