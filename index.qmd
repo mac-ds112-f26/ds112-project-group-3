@@ -5,8 +5,18 @@ excute:
 ---
 
 ## Motivation
-## Research Question
+We were interested in looking at how social media affects daily life and quality of life because we, ourselves, spend a lot of time on social media. By looking at a dataset, we were hoping to see trends and patterns that we might be experiencing without even knowing. 
+
+
+## Research Questions
+- How does daily social media usage correlate with self reported stress or anxiety?
+- Is there a specific threshold of daily Screen Time where reported stress levels increase significantly?
+- Do younger demographics of people report higher stress and anxiety levels compared to older age groups when using social media? 
+
+By answering these questions and analyzing data, we want to learn how social media habits are associated with mental health disparities and understand whether digital habits are helping or hurting users across different age groups.
+
 ## Background
+Social media is a big part of society. Both teens and adults find themselves using it every day. The usage of social media has increased significantly over the years and now people spend hours on social media. With this being said, social media can impact people in many ways- both negatively and positively. Social media can influence people to think differently in terms of what is and isn't important and what they should or should not be thinking about in their daily lives. Social media impacts people every time that they're on it. This can lead to a worse quality of life and/or unhealthy habits. 
 
 ```{r}
 library(tidyverse)
