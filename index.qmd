@@ -125,9 +125,13 @@ mutate(age_group = case_when(
   theme_classic(base_size = 10)
 ```
 ## Conclusion
-
+Overall, neither dataset showed a clear pattern connecting more daily social media use to higher stress levels. Among teens ages 13 to 15 and 16 to 19, stress course varied widely around four hours of daily use with female and male teens overlapping across both age groups. Similarly, in the data set covering ages 16 to 49, the low and high stress groups have the same median daily usage 4.22 hours while the medium stress group was almost identical with 4.32 hours with heavily overlapping distributions. Because both data sets are synthetic and different sample size, ages, and variable measurements, these results should be interpreted cautiously because they are not proof of real world behavior.
 ## Limitation and Future Work
+Limitations: our analysis has two main limitations. First, both data sets are synthetic, meaning they are artificially generated, and may not accurately reflect real world behaviors. Second differences between the data sets, including sample sizes, age ranges, and how variables are measured which limit our ability to make direct comparisons across them.
 
+Future work: in future research, we think it would be valuable to use a real world survey or observational data to verify whether these patterns hold true outside of the synthetic data set. Standardizing age ranges in measurement  scales across data sets would also allow for more direct and reliable comparisons.
 ## Presentation Video
+{{< video https://www.youtube.com/embed/EftSxT3ktQo >}}
+
 ## Presentation Slide
-https://docs.google.com/presentation/d/1NR7UnMxK5-gred2w91Za3dntBwm1M83tlVhYJOEmQKo/edit?slide=id.h3d5c4d63e6d9b46_10_75#slide=id.h3d5c4d63e6d9b46_10_75
+<iframe src="https://docs.google.com/presentation/d/e/2PACX-1vQc3fmy6FzxKQoye600x1GN9GnLEwhp9biduPcBatqIQhRqEwyXdUIgqn9uxhjxP1lwe32JuxsPeLKt/pubembed?start=false&loop=false&delayms=3000" frameborder="0" width="960" height="569" allowfullscreen="true"></iframe>
