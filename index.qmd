@@ -1,10 +1,10 @@
 ---
 title: "Report"
-excute:
+execute:
   echo: false
 ---
 
-<iframe src="https://www.youtube.com/embed/EftSxT3ktQo" frameborder="0" width="50%" allowfullscreen="true"></iframe><iframe src="https://docs.google.com/presentation/d/e/2PACX-1vQc3fmy6FzxKQoye600x1GN9GnLEwhp9biduPcBatqIQhRqEwyXdUIgqn9uxhjxP1lwe32JuxsPeLKt/pubembed?start=false&loop=false&delayms=3000" frameborder="0" width="50%" allowfullscreen="true"></iframe>
+<iframe src="https://www.youtube.com/embed/EftSxT3ktQo" frameborder="0" width="45%" allowfullscreen="true"></iframe><iframe src="https://docs.google.com/presentation/d/e/2PACX-1vQc3fmy6FzxKQoye600x1GN9GnLEwhp9biduPcBatqIQhRqEwyXdUIgqn9uxhjxP1lwe32JuxsPeLKt/pubembed?start=false&loop=false&delayms=3000" frameborder="0" width="45%" allowfullscreen="true"></iframe>
 
 
 ## Motivation
@@ -12,9 +12,11 @@ We were interested in looking at how social media affects daily life and quality
 
 
 ## Research Questions
-- How does daily social media usage correlate with self reported stress or anxiety?
-- Is there a specific threshold of daily Screen Time where reported stress levels increase significantly?
-- Do younger demographics of people report higher stress and anxiety levels compared to older age groups when using social media? 
+1. How much time did people spend on social media each day?
+2. How much time did teens spend on social media each day?
+3. Did the high-stress group spend more time on social media?
+4. Did teens who spent more time on social media have higher anxiety scores?
+5. Did the relationship between social media use and stress differ by age group?
 
 By answering these questions and analyzing data, we want to learn how social media habits are associated with mental health disparities and understand whether digital habits are helping or hurting users across different age groups.
 
@@ -23,28 +25,31 @@ Social media is a big part of society. Both teens and adults find themselves usi
 
 ```{r}
 library(tidyverse)
+library(gt)
 
 social_media <- read_csv("appx/social_media_sleep_stress_productivity_11000.csv")
 
 df <- read_csv("eda/Teen_Mental_Health_Dataset.csv")
 
-glimpse(df)
+head(df) |> 
+  gt()
+  
+
 ```
 ## Data
 
-### Where the data came from?
-We used two datasets from Kaggle: *Social Media Usage vs Sleep, Stress & Productivity* and *Teens, Screens & Depression*. Both contain synthetic records. The available descriptions do not specify exactly when or how the records were generated.
 
-### What the datasets measure?
+We used two datasets from Kaggle: [Social Media Usage vs Sleep, Stress & Productivity](https://www.kaggle.com/datasets/jayjoshi37/social-media-usage-vs-sleep-stress-and-productivity) and [Teens, Screens & Depression](https://www.kaggle.com/code/gowrishankarp/teens-screens-depression-31819zr3). Both contain synthetic records. The available descriptions do not specify exactly when or how the records were generated.
+
+
 The first dataset contains 11,000 records for ages 16–49 and has 10 variables. We focused on daily social media use in hours and stress level, recorded as low, medium, or high. The second dataset contains 1,200 teen records for ages 13–19 and has 13 variables. It measures daily social media use in hours and gives stress and anxiety scores on a scale from 1 to 10. Also, it includes age and gender.
 
-### How we prepared the data
 
 We analyzed the datasets separately because they measure stress differently. In the first dataset, we grouped daily social media use into four time ranges. In the teen dataset, we calculated the percentage of records in each time interval and divided teens into two age groups, 13–15 and 16–19, to compare stress patterns.
 
 ## Data Insights
 
-### How much time did people spend on social media each day?
+### 1. How much time did people spend on social media each day?
 Among the 11,000 records for ages 16–49, the smallest group spent less than two hours a day on social media (2,165 records). The other three groups were nearly equal in size, with about 2,900 to 3,000 records each.
 ```{r}
 social_media |>
@@ -64,7 +69,7 @@ social_media |>
   theme_classic(base_size = 13)
 ```
 
-### How much time did teens spend on social media each day?
+### 2. How much time did teens spend on social media each day?
 
 In the 1,200 records for teens aged 13–19, daily social media use ranged from about 1 to 8 hours. The tallest bar, near 4 hours, accounted for about 7% of the records. Overall, use was spread across the range, with no single time interval standing out strongly.
 ```{r}
@@ -75,7 +80,7 @@ ggplot(df, aes(x = daily_social_media_hours)) +
   theme_classic(base_size = 13)
 ```
 
-### Did the high-stress group spend more time on social media?
+### 3. Did the high-stress group spend more time on social media?
 In the dataset covering ages 16–49, the low- and high-stress groups had the same median daily use of 4.22 hours. The medium-stress group was close at 4.32 hours. The boxes also overlap substantially, so there is no clear pattern of longer daily use at higher stress levels in this dataset.
 ```{r}
 social_media |>
@@ -90,7 +95,7 @@ ggplot(aes(x = stress_level, y = social_media_hours)) +
   theme_classic(base_size =13)
 ```
 
-### Did teens who spent more time on social media have higher anxiety scores?
+### 4. Did teens who spent more time on social media have higher anxiety scores?
 
 The blue trend line rises only slightly, showing a very weak relationship between daily social media use and anxiety in this dataset. Among teens with exactly four hours of daily use, anxiety scores ranged from 1 to 10. Even at the same amount of daily use, teens’ scores covered the full anxiety scale.
 ```{r}
@@ -105,7 +110,7 @@ ggplot(df, aes(x = daily_social_media_hours, y = anxiety_level)) +
   theme_minimal()
 ```
 
-### Did the relationship between social media use and stress differ by age group?
+### 5. Did the relationship between social media use and stress differ by age group?
 
 At around four hours of daily social media use, both younger teens (ages 13–15) and older teens (ages 16–19) had a wide range of stress scores. The points for male and female teens also overlapped in both panels. Neither age group showed a clear pattern of higher stress with longer daily use.
 ```{r}
