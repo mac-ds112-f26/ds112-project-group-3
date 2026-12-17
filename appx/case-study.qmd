@@ -1,5 +1,5 @@
 ---
-title: "Social Media Productivity and Stress Levels (Milestone 3 Case Study)- Ctrl Alt Elite"
+title: "Case Study"
 ---
 
 ```{r}

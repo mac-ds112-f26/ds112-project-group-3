@@ -1,5 +1,5 @@
 ---
-title: "Astou Dione"
+title: "Astou D"
 ---
 
 Your exploratory data analysis of the team datasets go here.

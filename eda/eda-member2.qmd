@@ -1,5 +1,5 @@
 ---
-title: "Member 2 Cassey Xing"
+title: "Cassey X"
 ---
 
 Your exploratory data analysis of the team datasets go here.
